@@ -1959,7 +1959,7 @@ class LcarsPanelCard extends TabletPanelBase {
     var boosting = tm && tm.state === 'active', bt = num(o.boost_temp), wfh = this._st(o.wfh), work = this._st(o.working);
     var ends = boosting && tm.attributes.finishes_at ? new Date(tm.attributes.finishes_at) : null;
     var hr = new Date().getHours(), wfhOn = wfh && wfh.state === 'on';
-    // Schedule (script.office_heating_apply_schedule): boost, else 19°C in use, 16°C 07:00-midnight, 12°C overnight.
+    // Schedule (script.office_heating_apply_schedule): boost, else 19°C in use, 16°C 07:00-midnight, 15°C overnight.
     var day = hr >= 7;
     var mode = boosting ? 'BOOST ' + (bt == null ? '' : bt.toFixed(0) + '°C ') + (ends ? 'UNTIL ' + this._hhmm(ends) : '')
       : day && wfhOn ? 'IN USE' : day ? 'DAYTIME' : 'NIGHT';
@@ -1994,7 +1994,7 @@ class LcarsPanelCard extends TabletPanelBase {
     // Schedule and the desk.
     var sched = kv([['In use (desk)', '19°C', !boosting && day && wfhOn ? 'hi' : ''],
       ['07:00–00:00', '16°C', !boosting && day && !wfhOn ? 'hi' : ''],
-      ['00:00–07:00', '12°C', !boosting && !day ? 'hi' : ''],
+      ['00:00–07:00', '15°C', !boosting && !day ? 'hi' : ''],
       ['Away 60 min', 'BACK TO 16°C', 'dim']]) +
       '<div class="chips">' + (o.wfh ? chip(wfhOn, 'of:wfh', 'In use ' + (wfhOn ? 'on' : 'off'), LC[2]) : '') +
       (o.leave ? chip(true, 'of:leave', 'Leaving house', LC[6]) : '') + '</div>';
