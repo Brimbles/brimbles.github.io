@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>OpenKeys – free piano lessons</title>
+  <meta name="description" content="Learn piano for free: interactive lessons, scales, theory and songs. Works with MIDI keyboards, your microphone, or on-screen keys.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OpenKeys">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><span class="logo">🎹</span> OpenKeys</a>
+    <nav>
+      <a href="#/lessons">Lessons</a>
+      <a href="#/songs">Songs</a>
+      <a href="#/free">Free play</a>
+      <a href="#/settings" title="Settings">⚙︎<span class="hide-sm"> Settings</span></a>
+    </nav>
+    <div class="inputs">
+      <button id="midi-btn" class="chip" title="Connect a MIDI keyboard">🎹 <span>MIDI</span></button>
+      <button id="mic-btn" class="chip" title="Listen through the microphone">🎤 <span>Mic</span></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <noscript>OpenKeys needs JavaScript to run.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
