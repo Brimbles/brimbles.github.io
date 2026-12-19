@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StickMap: VKB Sticks for Star Citizen on Linux - Brimbles</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header>
+    <h1><a href="../index.html">~/brimbles</a></h1>
+    <p class="prompt">StickMap: VKB Sticks for Star Citizen on Linux</p>
+  </header>
+
+  <main>
+    <article class="post">
+      <p class="post-date">2026-12-19</p>
+
+<p>I've moved my gaming PC over to Linux (CachyOS), and nearly everything came with me without a fight. Star Citizen runs fine through the LUG Helper. The one thing I couldn't bring over was my HOSAS setup.</p>
+<p>I fly with two VKB Gladiator NXT EVO sticks, one in each hand. On Windows I used Sub's Curated Bindings, which is a brilliant pack, but it relies on Joystick Gremlin and vJoy to work its magic: tap a button for one thing, hold it for another, hold the left pinky button for a whole second layer. Getting that lot working was fiddly even on Windows, and none of it runs on Linux. VKB's own configuration tool doesn't either.</p>
+<p>So I made my own.</p>
+<img src="../assets/images/stickmap/mappings.jpg" alt="The Mappings tab, with the right stick's bindings and the editor open">
+<h3>Requirements</h3>
+<ul>
+  <li>No vJoy, no kernel modules, no running things as root</li>
+  <li>Use the bindings I already know, rather than relearning everything</li>
+  <li>See every binding on a picture of the stick, not in a spreadsheet</li>
+  <li>Something I can print out and keep next to the desk</li>
+  <li>A way to check the buttons do what I think without loading the game</li>
+  <li>It should just start with the game, so I don't have to remember to open it</li>
+</ul>
+<h3>How It Works</h3>
+<p>StickMap reads both sticks and creates two virtual joysticks, <em>StickMap Left</em> and <em>StickMap Right</em>. Star Citizen only ever sees the virtual ones. In between, StickMap handles the clever bits: tap or hold, and the modifier layer (hold the left pinky button and every control gets a second set of actions).</p>
+<p>The game is told which action goes on which virtual button by a key layout file that StickMap writes into the game folder. Pick the "StickMap" profile in Options once and that's it.</p>
+<h3>Bringing My Old Bindings Across</h3>
+<p>Rather than mapping 150-odd actions by hand, StickMap imports Joystick Gremlin profiles. I pointed it at the zip I'd been using on Windows and it came out matching the chart from the pack almost exactly. It reads the list of actions straight from the game files, so the names match what's in game and stay up to date after a patch.</p>
+<p>Changing anything is easy. Press a button on the stick and the app jumps straight to it, lights it up on the picture and shows what's on it. Hit <strong>+</strong> to search for an action and add it.</p>
+<h3>Charts</h3>
+<p>One button exports everything as a PDF (a big A3 overview plus a table for each stick) and as PNG images. It's colour-coded by category, so combat, flight, mining, salvage and so on stand out.</p>
+<img src="../assets/images/stickmap/chart.jpg" alt="The exported binding chart">
+<h3>Test Flight</h3>
+<p>This is my favourite bit. There's a tiny space game built into the app: fly through the green gates, shoot the red drones, fire missiles, try decoupled mode, boost and brake. It uses the same actions Star Citizen would get, and whatever you press pops up on screen, so it's a quick way to check a binding without waiting for the game to load.</p>
+<img src="../assets/images/stickmap/test-flight.jpg" alt="The test-flight game">
+<h3>Setup</h3>
+<p>The Setup tab writes the layout into the game, exports the charts and adds StickMap to the LUG Helper launch script. That way it starts in the background whenever I launch the game and hides the real sticks so the game doesn't see double. There's a button to take it back out again.</p>
+<img src="../assets/images/stickmap/setup.jpg" alt="The Setup tab">
+<h3>Still To Do</h3>
+<p>I haven't put it through a proper session in the 'verse yet, so a few things might need a tweak: an axis or two that's inverted the wrong way, or the game numbering the two sticks the other way round. Both are a click to fix in the app.</p>
+<h3>Get It</h3>
+<p>It's free and open source (MIT). It's built for the Gladiator NXT EVO, but the code isn't complicated if you want to adapt it to something else. The code and setup instructions are on GitHub: <a href="https://github.com/Brimbles/stickmap">Brimbles/stickmap</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">&lt; back to projects</a></p>
+  </footer>
+</body>
+</html>
