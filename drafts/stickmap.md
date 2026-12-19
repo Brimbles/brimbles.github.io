@@ -32,7 +32,7 @@ The game is told which action goes on which virtual button by a key layout file 
 
 Rather than mapping 150-odd actions by hand, StickMap imports Joystick Gremlin profiles. I pointed it at the zip I'd been using on Windows and it came out matching the chart from the pack almost exactly. It reads the list of actions straight from the game files, so the names match what's in game and stay up to date after a patch.
 
-Changing anything is easy. Press a button on the stick and the app jumps straight to it, lights it up on the picture and shows what's on it. Hit **+** to search for an action and add it.
+Changing anything is easy. Press a button on the stick and the app jumps straight to it, lights that control up green on a drawing of the stick and shows what's on it. Hit **+** to search for an action and add it.
 
 ## Charts
 
@@ -42,7 +42,9 @@ One button exports everything as a PDF (a big A3 overview plus a table for each 
 
 ## Test Flight
 
-This is my favourite bit. There's a tiny space game built into the app: fly through the green gates, shoot the red drones, fire missiles, try decoupled mode, boost and brake. It uses the same actions Star Citizen would get, and whatever you press pops up on screen, so it's a quick way to check a binding without waiting for the game to load.
+This is my favourite bit. There's a tiny space game built into the app: fly through the green gates, shoot the red drones, fire missiles, try decoupled mode, boost and brake. It uses the same actions Star Citizen would get, so it's a quick way to check a binding without waiting for the game to load.
+
+You fly it from a chase camera behind the ship (V switches to the cockpit). Every button press and stick movement gets written on screen, with the button number and what it's mapped to, something like "Right stick button 1 (Main trigger stage 1) pressed, mapped to Weapon Preset - Fire". Anything that isn't mapped shows up in orange, which makes gaps easy to spot.
 
 ![The test-flight game](assets/images/stickmap/test-flight.jpg)
 
