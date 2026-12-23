@@ -647,6 +647,7 @@ class TabletPanelBase extends HTMLElement {
         return p == null ? 'ON' : 'ON ' + p + '%';
       }
       case 'toggle': return s ? s.state.toUpperCase() : 'NO SIGNAL';
+      case 'choice': return s ? parseFloat(s.state) + (it.unit || '') : 'NO SIGNAL';
       case 'script': {
         // Script that runs a timer (e.g. a boost): show when it ends.
         if (it.timer) {
@@ -730,6 +731,11 @@ class TabletPanelBase extends HTMLElement {
         return this._call('light', 'toggle', { entity_id: id }, label + ' TOGGLE');
       case 'toggle':
         return this._call('homeassistant', 'toggle', { entity_id: id }, label + ' TOGGLE');
+      case 'choice': { // pick one value of an input_number
+        var cv = (it.options || []).filter(function (o) { return 'c' + o === op; })[0];
+        if (cv == null) return;
+        return this._call('input_number', 'set_value', { entity_id: id, value: cv }, label + ' ' + cv + (it.unit || ''));
+      }
       case 'scene':
         return this._call('scene', 'turn_on', { entity_id: it.entities || id }, label);
       case 'script':
@@ -886,7 +892,7 @@ button:active { filter:brightness(1.35); }
 .nav { height:60px; display:flex; align-items:flex-end; justify-content:flex-end; padding:0 10px 4px 0; font-size:18px; font-weight:600; }
 .nav.active { outline:3px solid #fff; outline-offset:-3px; }
 .fill { flex:1; display:flex; align-items:flex-end; justify-content:flex-end; padding:0 10px 4px 0; color:#000; font-size:14px; }
-.main { flex:1; min-width:0; overflow:auto; padding:4px 0 4px 40px; display:grid; grid-template-columns: 1.25fr 1fr; gap:14px 26px; align-content:start; }
+.main { flex:1; min-width:0; overflow:auto; padding:4px 0 0 40px; display:grid; grid-template-columns: 1.25fr 1fr; gap:14px 26px; align-content:start; }
 .sec { min-width:0; }
 .sh { display:flex; align-items:center; gap:8px; height:26px; margin-bottom:8px; }
 .sh .pill { width:26px; height:26px; border-radius:13px 0 0 13px; flex:none; }
@@ -909,6 +915,10 @@ button:active { filter:brightness(1.35); }
 .mid { position:relative; }
 .tmr { font-variant-numeric:tabular-nums; }
 .wide .sq.x { width:auto; padding:0 18px; font-size:16px; }
+.seg3 { grid-column:span 2; display:flex; gap:6px; }
+.seg3 .b { flex:1; min-width:0; border-radius:0; align-items:center; justify-content:center; padding:0; font-size:20px; font-weight:700; }
+.seg3 .b.first { border-radius:29px 0 0 29px; }
+.seg3 .b.last { border-radius:0 29px 29px 0; }
 @keyframes redal { 50% { background:#e00000; color:#fff; } }
 .lc.red .elbow, .lc.red .segs > div, .lc.red .side > *, .b.fin { animation:redal .7s steps(1) infinite; }
 .lc.red .title { color:#ff2020; }
@@ -1249,6 +1259,12 @@ class LcarsPanelCard extends TabletPanelBase {
               '<button class="b sq" data-k="' + it._key + '" data-op="down" style="background:' + col(si + 2) + '">&minus;</button>' +
               '<button class="b sq r" data-k="' + it._key + '" data-op="up" style="background:' + col(si + 3) + '">+</button></div>';
           }
+          if (it.type === 'choice') {
+            var cur = self._st(it.entity), n = (it.options || []).length;
+            return '<div class="seg3">' + (it.options || []).map(function (o, oi) {
+              return '<button class="b' + (cur && parseFloat(cur.state) === o ? '' : ' off') + (oi === 0 ? ' first' : '') + (oi === n - 1 ? ' last' : '') + '" data-k="' + it._key + '" data-op="c' + o + '" style="background:' + (it.color || colour) + '">' + esc(o + (it.unit || '')) + '</button>';
+            }).join('') + '</div>';
+          }
           if (it.type === 'timer') {
             var fin = self._tFin && Date.now() - self._tFin < 15000 ? ' fin' : '';
             var tt = self._timerText(it);
@@ -1306,8 +1322,8 @@ class LcarsPanelCard extends TabletPanelBase {
       this._items.some(function (it) { return it.alert && self._isOn(it); });
 
     if (mainHtml == null) {
-      mainHtml = '<div class="main"><div style="display:flex;flex-direction:column;gap:14px">' + left.join('') +
-        '</div><div style="display:flex;flex-direction:column;gap:14px">' + right.join('') + '</div></div>';
+      mainHtml = '<div class="main"><div style="display:flex;flex-direction:column;gap:9px">' + left.join('') +
+        '</div><div style="display:flex;flex-direction:column;gap:9px">' + right.join('') + '</div></div>';
     }
     this.shadowRoot.innerHTML = (c.page === 'family' ? '<link rel="stylesheet" href="' + TP_LEAFLET + '.css">' : '') +
       '<style>' + LCARS_CSS + '</style>' +
@@ -2604,7 +2620,7 @@ header .r { text-align:right; }
 .cur { animation:blink 1.06s steps(1) infinite; }
 @keyframes blink { 50% { opacity:0; } }
 footer { display:flex; gap:12px; flex:none; flex-wrap:wrap; }
-footer .sm.active { background:var(--p); color:var(--bg); text-shadow:none; }
+.sm.active { background:var(--p); color:var(--bg); text-shadow:none; }
 footer .sp { flex:1; }
 @media (max-height: 680px) {
   .tm { font-size:18px; padding:10px 14px; gap:10px; } header .big, #clock { font-size:28px; }
@@ -2655,6 +2671,7 @@ class TerminalPanelCard extends TabletPanelBase {
     this._items.forEach(function (it) {
       if (it.type === 'light') phrases.push(it.label + ' lighting on.', it.label + ' lighting off.');
       else if (it.type === 'toggle') phrases.push(it.label + ' activated.', it.label + ' deactivated.');
+      else if (it.type === 'choice') return;
       else if (it.type === 'vacuum') phrases.push('Cleaning unit returning to dock.', 'Locating cleaning unit.', 'Cleaning cycle paused.', 'Cleaning cycle initiated.');
       else phrases.push(self._phrase(it, 'main'));
     });
@@ -2762,6 +2779,11 @@ class TerminalPanelCard extends TabletPanelBase {
         var main = '<button class="cmd' + (on ? ' on' : '') + '" data-k="' + k + '"><span>&gt; ' + esc(it.label) + '</span><span class="dots">' +
           '................................................' + '</span><span>' + esc(self._stateText(it)) + '</span></button>';
         var extra = '';
+        if (it.type === 'choice') {
+          main = '<div class="cmd"><span>&gt; ' + esc(it.label) + '</span><span class="dots">................................................</span></div>';
+          var cs = self._st(it.entity);
+          extra = (it.options || []).map(function (o) { return '<button class="sm' + (cs && parseFloat(cs.state) === o ? ' active' : '') + '" data-k="' + k + '" data-op="c' + o + '">' + esc(o + (it.unit || '')) + '</button>'; }).join('');
+        }
         if (it.type === 'light') extra = '<button class="sm" data-k="' + k + '" data-op="down">-</button><button class="sm" data-k="' + k + '" data-op="up">+</button>';
         if (it.type === 'vacuum') extra = '<button class="sm" data-k="' + k + '" data-op="dock">DOCK</button><button class="sm" data-k="' + k + '" data-op="locate">FIND</button>';
         simple.push('<div class="ln">' + main + extra + '</div>');
