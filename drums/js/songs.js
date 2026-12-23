@@ -177,6 +177,32 @@ BD: |o---------------|
 BASS: C2:4
 CHORDS: C:4
 LEAD: C5:4`),
+  S('stomp-clap', `title: Stomp, Stomp, Clap
+by: OpenDrums
+about: The stadium beat made famous by We Will Rock You, with an original backing
+bpm: 81
+level: 1
+play: beat*2 riff*2 lift riff beat end
+[beat]
+SN: |----O-------O---|----O-------O---|
+BD: |o-o-----o-o-----|
+[riff]
+SN: |----O-------O---|
+BD: |o-o-----o-o-----|
+BASS: A1:1 R:2 G1:1/2 A1 | C2:1 R:2 B1:1/2 C2 | D2:1 R:2 C2:1/2 D2 | F1:1 R G1 R
+CHORDS: Am:2 R | C R | Dm R | F:1 R G R
+[lift]
+CR: |x---------------|----------------|x---------------|----------------|
+SN: |----O-------O---|
+BD: |o-o-----o-o-----|
+BASS: F1:1/2 F1 F1 F1 F1 F1 F1 F1 | G1 G1 G1 G1 G1 G1 G1 G1 | F1 F1 F1 F1 F1 F1 F1 F1 | E1 E1 E1 E1 E1 E1 E1 E1
+CHORDS: F:4 G F E7
+LEAD: C5:1.5 A4:1/2 F4:2 | D5:1.5 B4:1/2 G4:2 | C5:1 F5 E5 C5 | B4:2 G#4
+[end]
+CR: |x---------------|
+BD: |o---------------|
+BASS: A1:4
+CHORDS: Am:4`),
   S('ode', `title: Ode to Joy (rock version)
 by: Beethoven
 about: The famous tune over a steady eighth-note beat, with a fill to end each phrase

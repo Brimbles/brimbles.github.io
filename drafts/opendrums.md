@@ -35,7 +35,7 @@ There is a course of 27 lessons in six units, from holding the sticks to a twelv
 - Wait, Play along and Listen modes
 - Practise just the hands or just the feet while the app plays the rest
 - Loop a groove and have it speed up as you improve
-- Seven songs with a backing band, and 14 grooves
+- Eight songs with a backing band, and 14 grooves
 - Make your own beats by tapping squares on a grid, or import a MIDI file with a drum track
 - A free play kit with a metronome and tap tempo
 - A timing check to cancel out speaker or Bluetooth delay

@@ -1,5 +1,5 @@
 // Offline support: cache the app shell, serve from cache, refresh in background.
-const CACHE = 'opendrums-v1'; // bump this when you change files so devices pick up the update
+const CACHE = 'opendrums-v2'; // bump this when you change files so devices pick up the update
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css', 'icons/icon.svg', 'icons/icon-192.png',
   'js/app.js', 'js/audio.js', 'js/drums.js', 'js/input.js', 'js/kit.js', 'js/lessons.js', 'js/midifile.js',
