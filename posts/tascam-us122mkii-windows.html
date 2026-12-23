@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TASCAM US-122MKII on Windows 11 - Brimbles</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header>
+    <h1><a href="../index.html">~/brimbles</a></h1>
+    <p class="prompt">TASCAM US-122MKII on Windows 11</p>
+  </header>
+
+  <main>
+    <article class="post">
+      <p class="post-date">2026-12-23</p>
+
+<p>My TASCAM US-122MKII is an old USB audio interface, and its Windows driver dates from 2014. I wanted to use it on Windows 11 with Ableton Live and still have sound from my browser, so I can play along to things without swapping outputs.</p>
+<p>I expected to need something extra like FlexASIO for that. It turns out TASCAM's own driver can do it.</p>
+<h3>The Setup</h3>
+<ul>
+  <li><strong>Interface:</strong> TASCAM US-122MKII</li>
+  <li><strong>Driver:</strong> TASCAM 2.5.4.0</li>
+  <li><strong>PC:</strong> Windows 11 Pro</li>
+  <li><strong>DAW:</strong> Ableton Live 12 Lite</li>
+</ul>
+<h3>What Was Wrong</h3>
+<p>Windows was already playing through the TASCAM at 48000 Hz. Live wasn't. It was using the MME/DirectX driver, listening to the TASCAM but playing out of the PC's Realtek speakers at 44100 Hz, with 279 ms of latency. That's over a quarter of a second, which is no good for playing anything.</p>
+<h3>The Settings</h3>
+<p>In Live, under Options > Settings > Audio:</p>
+<ul>
+  <li><strong>Driver Type:</strong> ASIO</li>
+  <li><strong>Audio Device:</strong> US-122 MKII / US-144 MKII</li>
+  <li><strong>In/Out Sample Rate:</strong> 48000</li>
+</ul>
+<img src="../assets/images/tascam-us122mkii-windows/live-audio-settings.jpg" alt="Live's audio settings using the TASCAM ASIO driver at 48000 Hz">
+<p>In Windows, the TASCAM is the default output, also at 48000 Hz.</p>
+<p>That took the latency from 279 ms down to 25 ms, with a buffer of 128 samples.</p>
+<h3>Testing It</h3>
+<p>This took longer than the setup did.</p>
+<p>The first test played a tone from Live and some beeps from a browser. Everything on screen said it was working, but I didn't have any headphones plugged in. With headphones on, I could only hear Live.</p>
+<p>That looked like the TASCAM driver blocking everything else while Live was using it. It wasn't. Slightly louder beeps came through fine with Live still running, so the first ones were most likely just too quiet. The Windows volume was at 44%, which turns down the browser but doesn't touch Live.</p>
+<h3>Things Worth Knowing</h3>
+<ul>
+  <li>The Windows volume only affects Windows sound. Live has its own Main fader, and the headphone level on the interface changes both</li>
+  <li>Changing the driver or sample rate in Live can briefly knock out Windows sound. Reloading the browser tab should bring it back</li>
+  <li>If the browser is still silent, check the Volume mixer in Windows sound settings, in case it's playing through a different output</li>
+  <li>If it crackles, try a buffer of 256 samples</li>
+</ul>
+<p>I put this together with help from Claude, which did the poking around in Windows and Live while I listened for beeps.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">&lt; back to projects</a></p>
+  </footer>
+</body>
+</html>
