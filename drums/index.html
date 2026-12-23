@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenDrums – free drum lessons</title>
+  <meta name="claude:search" content="A free drum learning app, the sibling of the OpenKeys piano app. Follow a course of lessons, play falling-note grooves and songs on an on-screen drum kit, read drum notation, take quizzes and write your own beats in a step grid. Dark navy pages with a colourful drum kit. Similar to Melodics or rhythm-game drum trainers.">
+  <meta name="description" content="Learn drums for free: interactive lessons, grooves, rudiments, fills and songs. Works with electronic kits, your microphone, or on-screen pads.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OpenDrums">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><span class="logo">🥁</span> <span class="hide-sm">OpenDrums</span></a>
+    <nav>
+      <a href="#/lessons">Lessons</a>
+      <a href="#/songs">Songs</a>
+      <a href="#/free">Free play</a>
+      <a href="#/settings" title="Settings" aria-label="Settings">⚙︎<span class="hide-sm"> Settings</span></a>
+    </nav>
+    <div class="inputs">
+      <button id="midi-btn" class="chip" title="Connect an electronic kit">🔌 <span>MIDI</span></button>
+      <button id="mic-btn" class="chip" title="Listen through the microphone">🎤 <span>Mic</span></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <noscript>OpenDrums needs JavaScript to run.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
