@@ -16,7 +16,7 @@
     <article class="post">
       <p class="post-date">2026-11-25</p>
 
-<p>Hedgehog Player is a music player I'm building for our family's Windows PCs. All our music lives on the Unraid server, and I wanted one app that everyone, kids included, can use to play it, look after the library, and eventually load music onto old iPods and MP3 players.</p>
+<p>Hedgehog Player is a music player I'm building for our family's Windows PCs. All our music lives on the Unraid server, and I wanted one app that everyone, kids included, can use to play it, look after the library, and load music onto old iPods and MP3 players.</p>
 <img src="../assets/images/hedgehog-player/playing.png" alt="Playing an album in Hedgehog Player">
 <h3>The Player</h3>
 <p>The player came first, and I wanted it to sound right before anything else:</p>
@@ -35,8 +35,20 @@
 <p>The library builds itself from the music on the NAS: songs, albums with artwork, artists, genres and composers, with instant search. It also does playlists and smart playlists, ratings and play counts, tag editing for one song or many at once, and volume measurement for songs that don't have ReplayGain tags yet. Album art comes from the files, a cover image in the folder, or MusicBrainz.</p>
 <img src="../assets/images/hedgehog-player/albums.png" alt="Albums in Hedgehog Player">
 <h3>Music Even When the NAS Is Off</h3>
-<p>Each PC quietly copies the songs you play, the whole album by default, so they keep playing when the server is off or the laptop is away from home. You can also mark albums, artists and playlists <strong>Keep on this PC</strong> to always have them. When the NAS can't be reached, songs that can't play are marked, and <strong>Playable now only</strong> hides them.</p>
+<p>Each PC quietly copies the songs you play, the whole album by default, so they keep playing when the server is off or the laptop is away from home. You can also choose to keep music on the PC for good: a single song, an album, an artist, a playlist, or the whole library with one button. When the NAS can't be reached, songs that can't play are marked, and <strong>Playable now only</strong> hides them.</p>
 <img src="../assets/images/hedgehog-player/offline.png" alt="Hedgehog Player with the NAS offline">
+<img src="../assets/images/hedgehog-player/keep-on-pc.png" alt="The whole library kept on this PC">
+<h3>Syncing iPods and MP3 Players</h3>
+<p>The kids have a drawer of old iPods, so Hedgehog Player can fill them again without iTunes. Plug one in and it appears under <strong>Devices</strong> with its model and free space. Pick everything, or just some playlists, artists, albums and genres, and press <strong>Sync now</strong>.</p>
+<ul>
+  <li>Works with iPod classic, video, mini and nano (up to the 4th generation), including the checksum the newer ones need before they'll show any music</li>
+  <li>Album art, playlists and smart playlists go across too</li>
+  <li>Play counts and ratings from the iPod come back into the library</li>
+  <li>Songs the iPod can't play, like FLAC, are converted to AAC or MP3 on the way, using every CPU core and a cache so they aren't converted twice</li>
+  <li>Ordinary USB MP3 players work too: songs are copied into artist and album folders</li>
+  <li>Only what changed is copied, so later syncs are quick</li>
+</ul>
+<img src="../assets/images/hedgehog-player/ipod-sync.png" alt="Syncing an iPod">
 <h3>How It Uses Jellyfin</h3>
 <p>Hedgehog Player leans on a Jellyfin server running on the Unraid box. Rather than every PC scanning thousands of files over the network, Jellyfin indexes the music once and each PC syncs the library from it in seconds, along with album artwork. The songs themselves still play straight from the NAS's mapped drive, and ratings, play counts and playlists stay on each PC. It can also just scan a music folder without Jellyfin, but with a big library Jellyfin makes it much quicker.</p>
 <p>Setting it up takes four steps:</p>
@@ -46,11 +58,13 @@
   <li>Create an API key under <strong>Dashboard</strong>, then <strong>API Keys</strong></li>
   <li>In Hedgehog's settings, enter the server address and key, pick the library, and tell it where the same folder is on the PC (e.g. <code>M:\</code>)</li>
 </ul>
+<h3>Installing It</h3>
+<p>There's a normal Windows installer that needs no admin rights. It's small because it fetches .NET from Microsoft only if the PC doesn't already have it. Installed copies check for new versions, download them in the background, and update when the app closes, so every PC in the house stays on the same version without anyone thinking about it.</p>
 <h3>What's Next</h3>
-<p>The player and library are done. Next up:</p>
+<p>The player, library and device sync are done. Next up:</p>
 <ul>
-  <li>Syncing music to old iPods and MP3 players</li>
-  <li>Themes</li>
+  <li>Themes, including Winamp skins</li>
+  <li>Colours that follow the album art</li>
   <li>A kids mode with a simpler screen, explicit songs hidden, and a PIN to switch back</li>
 </ul>
     </article>
