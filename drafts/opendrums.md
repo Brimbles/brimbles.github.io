@@ -51,3 +51,5 @@ There is a course of 27 lessons in six units, from holding the sticks to a twelv
 The app is live here: [OpenDrums](https://brimbles.github.io/drums/)
 
 Electronic kits work in Chrome and Edge on a computer. On an iPad, use the microphone or the on-screen pads.
+
+Source code: [Brimbles/opendrums](https://github.com/Brimbles/opendrums)
