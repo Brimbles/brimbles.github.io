@@ -49,4 +49,6 @@ That looked like the TASCAM driver blocking everything else while Live was using
 - If the browser is still silent, check the Volume mixer in Windows sound settings, in case it's playing through a different output
 - If it crackles, try a buffer of 256 samples
 
+The full settings, troubleshooting notes and two small test scripts are on GitHub: [Brimbles/tascam-us122mkii-windows](https://github.com/Brimbles/tascam-us122mkii-windows).
+
 I put this together with help from Claude, which did the poking around in Windows and Live while I listened for beeps.
