@@ -893,13 +893,15 @@ button:active { filter:brightness(1.35); }
 .nav.active { outline:3px solid #fff; outline-offset:-3px; }
 .fill { flex:1; display:flex; align-items:flex-end; justify-content:flex-end; padding:0 10px 4px 0; color:#000; font-size:14px; }
 .main { flex:1; min-width:0; overflow:auto; padding:4px 0 0 40px; display:grid; grid-template-columns: 1.25fr 1fr; gap:14px 26px; align-content:start; }
+.main.ops { --bh:47px; }
+.main.ops .b { padding-bottom:4px; gap:0; }
 .sec { min-width:0; }
 .sh { display:flex; align-items:center; gap:8px; height:26px; margin-bottom:8px; }
 .sh .pill { width:26px; height:26px; border-radius:13px 0 0 13px; flex:none; }
 .sh .t { font-size:22px; font-weight:600; flex:none; }
 .sh .ln { flex:1; height:26px; border-radius:0 13px 13px 0; }
 .btns { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:6px; }
-.b { height:58px; border-radius:29px; display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; padding:0 20px 6px 12px; text-align:right; line-height:1.05; }
+.b { height:var(--bh, 58px); border-radius:29px; display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; padding:0 20px 6px 12px; text-align:right; line-height:1.05; }
 .b .l { font-size:18px; font-weight:600; }
 .b .s { font-size:13px; opacity:.8; }
 .b.off { filter:brightness(.5) saturate(.8); }
@@ -1287,7 +1289,7 @@ class LcarsPanelCard extends TabletPanelBase {
     };
 
     var left = [], right = [];
-    var mainHtml = null;
+    var mainHtml = null, ops = false;
     if (c.page === 'family') {
       mainHtml = '<div class="main fam"><div class="mapcol">' +
         secHtml({ title: 'Locator', color: LC[1], html: '<div class="mapslot" id="mapslot"></div>' }, 0) + '</div>' +
@@ -1306,6 +1308,7 @@ class LcarsPanelCard extends TabletPanelBase {
       var cp = this._carPage();
       cp.forEach(function (sec, si) { (sec.column === 2 ? right : left).push(secHtml(sec, si + 1)); });
     } else {
+      ops = true;
       c.sections.forEach(function (sec, si) {
         if (sec.only && sec.only !== 'lcars') return;
         (sec.column === 2 ? right : left).push(secHtml(sec, si));
@@ -1322,7 +1325,7 @@ class LcarsPanelCard extends TabletPanelBase {
       this._items.some(function (it) { return it.alert && self._isOn(it); });
 
     if (mainHtml == null) {
-      mainHtml = '<div class="main"><div style="display:flex;flex-direction:column;gap:9px">' + left.join('') +
+      mainHtml = '<div class="main' + (ops ? ' ops' : '') + '"><div style="display:flex;flex-direction:column;gap:9px">' + left.join('') +
         '</div><div style="display:flex;flex-direction:column;gap:9px">' + right.join('') + '</div></div>';
     }
     this.shadowRoot.innerHTML = (c.page === 'family' ? '<link rel="stylesheet" href="' + TP_LEAFLET + '.css">' : '') +

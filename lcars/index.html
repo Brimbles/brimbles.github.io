@@ -165,7 +165,7 @@
     'script.upstairs_boost': st('off'), 'script.downstairs_boost': st('off'), 'script.whole_house_boost': st('off'), 'script.cancel_boosts': st('off'),
     'input_number.office_boost_temp': st(21), 'switch.desk_socket': st('on'), 'sensor.desk_power': st(48), 'binary_sensor.office_working': st('on'),
     'scene.office_sleepy': st('off'), 'script.office_boost_start': st('off'), 'script.leaving_house': st('off'),
-    'input_boolean.wfh_day': st('on'), 'input_boolean.warm_up': st('off'), 'input_boolean.warm_down': st('on'), 'input_number.warm_temp': st(20), 'script.office_boost_toggle': st('off'), 'timer.office_boost': st('idle'),
+    'input_boolean.wfh_day': st('on'), 'input_boolean.warm_up': st('off'), 'input_boolean.warm_down': st('on'), 'input_number.warm_temp': st(20), 'input_boolean.warm_eve_up': st('off'), 'input_boolean.warm_eve_down': st('off'), 'input_number.warm_eve_temp': st(19), 'script.office_boost_toggle': st('off'), 'timer.office_boost': st('idle'),
     'vacuum.robot': st('docked', { battery: 100 }),
     // car
     'sensor.demo_car_soc': st(64, { batteryRange: 212 }),
@@ -266,10 +266,14 @@
         { type: 'script', label: 'Leaving house', entity: 'script.leaving_house' },
         { type: 'script', label: 'Office boost', entity: 'script.office_boost_toggle', timer: 'timer.office_boost', idle_text: '21°C · 2 HRS' }] },
       { title: 'Shuttle', column: 2, only: 'lcars', car: true },
-      { title: 'Warm all day', color: '#cc6666', items: [
+      { title: 'Warm all day · to 19:30', color: '#cc6666', items: [
         { type: 'toggle', label: 'Upstairs', entity: 'input_boolean.warm_up' },
         { type: 'toggle', label: 'Downstairs', entity: 'input_boolean.warm_down' },
         { type: 'choice', label: 'Warm to', entity: 'input_number.warm_temp', options: [19, 20, 21], unit: '°C' }] },
+      { title: 'Warm evening · 19:30-22:00', term_column: 1, color: '#ff9966', items: [
+        { type: 'toggle', label: 'Upstairs', entity: 'input_boolean.warm_eve_up' },
+        { type: 'toggle', label: 'Downstairs', entity: 'input_boolean.warm_eve_down' },
+        { type: 'choice', label: 'Warm to', entity: 'input_number.warm_eve_temp', options: [19, 20, 21], unit: '°C' }] },
       { title: 'Vacuum', term_column: 1, items: [{ type: 'vacuum', label: 'Robot', entity: 'vacuum.robot' }] }],
   };
 
