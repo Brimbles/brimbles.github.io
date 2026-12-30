@@ -2602,7 +2602,7 @@ header .big { font-size:40px; letter-spacing:.12em; }
 header .r { text-align:right; }
 #clock { font-size:40px; }
 .grid { flex:none; max-height:72%; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:20px; min-height:0; }
-.col { display:flex; flex-direction:column; gap:20px; min-height:0; min-width:0; }
+.col { display:flex; flex-direction:column; gap:16px; min-height:0; min-width:0; }
 .ln, .cmd, .cmd span { min-width:0; }
 .cmd > span:first-child, .cmd > span:last-child { flex:none; }
 .ro { display:grid; grid-template-columns:1fr auto auto; gap:2px 14px; margin-top:6px; }
@@ -2617,7 +2617,8 @@ header .r { text-align:right; }
 .sm { padding:3px 10px; border:1px solid var(--p); }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
 .chips .sm { flex:1; text-align:center; }
-.log { flex:1; min-height:4.6em; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+.log { flex:1; min-height:2.8em; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+.log > * { flex:none; }
 .log .e { opacity:.85; white-space:nowrap; overflow:hidden; }
 .log .e.s { opacity:.6; }
 .cur { animation:blink 1.06s steps(1) infinite; }

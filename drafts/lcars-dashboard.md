@@ -19,7 +19,7 @@ The buttons down the left side switch between pages.
 
 ![The main page: lights, a kitchen timer, the robot vacuum, room temperatures and heating boosts](assets/images/lcars-dashboard/main.png)
 
-- Main: lights and scenes, a kitchen timer, room temperatures, heating boosts, buttons to keep upstairs or downstairs at 19, 20 or 21°C for the day or the evening, and the robot vacuum
+- Main: lights and scenes, a kitchen timer, room temperatures, heating boosts, buttons to keep upstairs or downstairs at 19, 20 or 21°C for the day or the evening, an airing button that turns the heating off for two hours, and the robot vacuum
 - Car: charge level, charge limit, defrost, departure times, tyres and locks, and how much home charging has cost since payday
 - Family: a map showing where everyone is, how far from home and whether they're heading back
 - Energy: today's cost (estimated, because the meter data arrives a day or two late), 30 days of electricity and gas, which devices use the most over the last day, week or month, and the biggest spikes
