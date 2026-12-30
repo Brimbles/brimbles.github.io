@@ -49,6 +49,17 @@ That looked like the TASCAM driver blocking everything else while Live was using
 - If the browser is still silent, check the Volume mixer in Windows sound settings, in case it's playing through a different output
 - If it crackles, try a buffer of 256 samples
 
+## Update: When Everything Goes Quiet
+
+A week later, on 30 December, nothing on the PC would play through the TASCAM. YouTube videos sat at 0:00 and my music player wouldn't start either. Windows said everything was fine.
+
+Windows' side of the TASCAM had jammed. The fix was to unplug its USB cable, wait five seconds, plug it back in and reload the browser tab.
+
+I don't know for certain what caused it, but there are two suspects:
+
+- **Standby:** the TASCAM had connected while the laptop was asleep with the lid closed
+- **Sample rate:** Live had gone back to 44100 Hz after an update, while Windows was still at 48000. Changing it back didn't clear the jam, but it's worth checking after Live updates
+
 The full settings, troubleshooting notes and two small test scripts are on GitHub: [Brimbles/tascam-us122mkii-windows](https://github.com/Brimbles/tascam-us122mkii-windows).
 
 I put this together with help from Claude, which did the poking around in Windows and Live while I listened for beeps.
