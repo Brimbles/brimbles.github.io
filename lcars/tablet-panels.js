@@ -1028,6 +1028,13 @@ button:active { filter:brightness(1.35); }
   .b { height:44px; border-radius:22px; padding:0 16px 4px 10px; } .b .l { font-size:15px; } .b .s { font-size:11px; }
   .wide .b.main { border-radius:22px 0 0 22px; } .wide .sq { width:50px; font-size:22px; } .wide .sq.r { border-radius:0 22px 22px 0; }
   .ro { font-size:15px; gap:2px 8px; } .ro .k { width:10px; height:15px; }
+  /* Main page: everything has to fit the wall tablet (about 960x600) without scrolling. */
+  .main.ops { grid-template-columns:1.1fr 1fr; overflow-x:hidden; } .main.ops > div { gap:6px !important; min-width:0; }
+  .main.ops .btns { grid-template-columns:repeat(auto-fill, minmax(94px, 1fr)); gap:4px; }
+  .main.ops .b { height:39px; padding:0 12px 3px 6px; } .main.ops .b .l { font-size:14px; white-space:nowrap; }
+  .main.ops .seg3 .b, .main.ops .wide .sq { padding:0; }  .main.ops .wide .sq.x { padding:0 11px; }
+  .main.ops .sh { height:18px; margin-bottom:3px; } .main.ops .sh .pill, .main.ops .sh .ln { height:18px; } .main.ops .sh .t { font-size:16px; }
+  .main.ops .ro { gap:3px 8px; line-height:1.12; } .main.ops .ro .k { height:13px; }
 }
 @media (max-width: 700px) { .main { grid-template-columns:1fr; } }
 `;
