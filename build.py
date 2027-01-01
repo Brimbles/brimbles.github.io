@@ -60,6 +60,12 @@ def convert_markdown(body):
             html_parts.append(f"<h3>{convert_inline(m.group(1))}</h3>")
             continue
 
+        # Subheading ###
+        m = re.match(r"^### (.+)$", line)
+        if m:
+            html_parts.append(f"<h4>{convert_inline(m.group(1))}</h4>")
+            continue
+
         # Image on its own line
         m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", line)
         if m:
