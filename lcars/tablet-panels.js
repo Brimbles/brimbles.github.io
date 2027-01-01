@@ -1699,7 +1699,7 @@ class LcarsPanelCard extends TabletPanelBase {
   _heatIds() {
     var h = this._config.heating;
     if (!h || this._config.page !== 'heating') return [];
-    return (h.rooms || []).map(function (r) { return r.climate; }).filter(Boolean);
+    return (h.rooms || []).map(function (r) { return r.climate; }).concat((h.rooms || []).map(function (r) { return r.room_sensor; })).filter(Boolean);
   }
 
   _htPref(key, def, ok) {
@@ -1729,6 +1729,7 @@ class LcarsPanelCard extends TabletPanelBase {
   }
 
   // The selected room's climate history (target only lives here), kept 5 minutes per room.
+  // A room with its own room_sensor takes the achieved temperature from that instead.
   _htFetchHist(i) {
     var r = ((this._config.heating || {}).rooms || [])[i], self = this;
     this._htH = this._htH || {};
@@ -1736,7 +1737,7 @@ class LcarsPanelCard extends TabletPanelBase {
     if (!r || (have && (have.busy || Date.now() - have.at < 3e5)) || !this._hass || !this._hass.callWS) return;
     this._htH[i] = { busy: true, at: 0, pts: have && have.pts };
     this._hass.callWS({ type: 'history/history_during_period', start_time: new Date(Date.now() - 7 * 864e5).toISOString(),
-      entity_ids: [r.climate], minimal_response: false, no_attributes: false, significant_changes_only: false })
+      entity_ids: [r.climate].concat(r.room_sensor || []), minimal_response: false, no_attributes: false, significant_changes_only: false })
       .then(function (res) {
         var pts = [], last = {};
         ((res || {})[r.climate] || []).forEach(function (s) {
@@ -1744,8 +1745,17 @@ class LcarsPanelCard extends TabletPanelBase {
           last = a;
           var cur = a.current_temperature != null ? +a.current_temperature : null;
           var tgt = s.s === 'off' || a.temperature == null ? null : +a.temperature;
-          pts.push({ t: t, cur: cur, tgt: tgt });
+          pts.push({ t: t, cur: r.room_sensor ? undefined : cur, tgt: tgt });
         });
+        if (r.room_sensor) {
+          ((res || {})[r.room_sensor] || []).forEach(function (s) {
+            var v = parseFloat(s.s != null ? s.s : s.state);
+            pts.push({ t: s.lu != null ? s.lu * 1000 : Date.parse(s.last_updated), cur: isNaN(v) ? null : v, tgt: undefined });
+          });
+          pts.sort(function (x, y) { return x.t - y.t; });
+          var c0 = null, g0 = null;   // carry each series forward to the other's times
+          pts.forEach(function (p) { if (p.cur === undefined) p.cur = c0; else c0 = p.cur; if (p.tgt === undefined) p.tgt = g0; else g0 = p.tgt; });
+        }
         self._htH[i] = { pts: pts, at: Date.now() };
       })
       .catch(function () { self._htH[i] = { pts: (have || {}).pts || [], at: Date.now(), err: true }; })
@@ -1821,7 +1831,8 @@ class LcarsPanelCard extends TabletPanelBase {
 
     var cs = this._st(room.climate), ca = cs ? cs.attributes : {};
     var r = m.sel || {}, r7 = m7.sel || {};
-    var rows = [['Now', deg(ca.current_temperature) + ' · TARGET ' + (cs && cs.state === 'off' ? 'OFF' : deg(ca.temperature))]];
+    var rsn = room.room_sensor && this._st(room.room_sensor), nowT = room.room_sensor ? (rsn && !isNaN(parseFloat(rsn.state)) ? parseFloat(rsn.state) : null) : ca.current_temperature;
+    var rows = [['Now', deg(nowT) + ' · TARGET ' + (cs && cs.state === 'off' ? 'OFF' : deg(ca.temperature))]];
     if (m.avgTgt != null) {
       var diff = m.avgCur - m.avgTgt;
       rows.push(['Average', deg(m.avgCur) + ' · TARGET ' + deg(m.avgTgt), diff > 0.7 ? 'warn' : '']);
@@ -1931,8 +1942,12 @@ class LcarsPanelCard extends TabletPanelBase {
       if (nx < t0) return;
       if (p.tgt != null) tgt += (tgt && was ? 'V' + Y(p.tgt) : 'M' + X(p.t) + ' ' + Y(p.tgt)) + 'H' + X(nx);
       was = p.tgt != null;
-      // The heater reports no power, so "heating" means its own reading is below its target.
-      if (p.tgt != null && p.cur != null && p.cur < p.tgt) strip += '<rect x="' + X(p.t) + '" y="' + sTop + '" width="' + Math.max(0.5, X(nx) - X(p.t)).toFixed(1) + '" height="' + (sBot - sTop) + '" fill="#ff9c00" fill-opacity=".8"/>';
+      // The heater reports no power, so "heating" means the room is below the heater's target.
+      if (o.temp && p.tgt != null) {
+        room.forEach(function (q) {
+          if (q.t >= p.t && q.t < nx && q.v < p.tgt - 0.3) strip += '<rect x="' + X(q.t - 150000) + '" y="' + sTop + '" width="' + (3e5 / span * W + 0.5).toFixed(2) + '" height="' + (sBot - sTop) + '" fill="#ff9c00" fill-opacity=".8"/>';
+        });
+      } else if (p.tgt != null && p.cur != null && p.cur < p.tgt) strip += '<rect x="' + X(p.t) + '" y="' + sTop + '" width="' + Math.max(0.5, X(nx) - X(p.t)).toFixed(1) + '" height="' + (sBot - sTop) + '" fill="#ff9c00" fill-opacity=".8"/>';
     });
     var pw = '', pmax = 0, legend = '';
     (o.power || []).forEach(function (p) { rows(p.power).forEach(function (r) { pmax = Math.max(pmax, r.v); }); });

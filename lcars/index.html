@@ -74,14 +74,14 @@
       sched: [[0, 17], [5.5, 19], [8, 16], [18.5, 20], [19.5, 17]] },
     { id: 'kids_room', name: 'Kids room', short: 'Kids', color: '#cc99cc', loss: 0.013, gain: 0.26,
       sched: [[0, 17], [5.5, 20], [8, 16], [18.5, 20], [19.5, 17]] },
-    { id: 'office', name: 'Office', color: '#99ff99', loss: 0.012, gain: 0.30, electric: true,
+    { id: 'office', name: 'Office', color: '#99ff99', loss: 0.012, gain: 0.30, electric: true, room_sensor: 'sensor.office_temp',
       sched: [[0, 15], [7, 16], [9, 19], [17, 16]] },
   ];
   var HSTEP = 5 * 60000, HIST = {}, HHOUR = {};
   (function simulate() {
     var t0 = Math.floor((Date.now() - 8 * DAY) / HSTEP) * HSTEP;
     HROOMS.forEach(function (r, ri) {
-      var T = 17, pts = [], hv = {}, ht = {};
+      var T = 17, pts = [], rs = [], hv = {}, ht = {};
       for (var t = t0; t <= Date.now(); t += HSTEP) {
         var d = new Date(t), hr = d.getHours() + d.getMinutes() / 60, tgt = r.sched[0][1];
         r.sched.forEach(function (s) { if (hr >= s[0]) tgt = s[1]; });
@@ -89,10 +89,12 @@
         var ex = r.extra && d.getHours() >= r.extra[0] && d.getHours() < r.extra[1] ? r.extra[2] : 0;
         T += valve * r.gain - r.loss * (T - tempAt(t)) + ex + (rnd(t / HSTEP + ri * 99) - 0.5) * 0.04;
         pts.push({ s: r.electric ? 'heat' : 'auto', a: { current_temperature: r.electric ? Math.round(T) : Math.round(T * 10) / 10, temperature: tgt }, lu: t / 1000 });
+        rs.push({ s: String(Math.round(T * 10) / 10), a: {}, lu: t / 1000 });
         var h0 = Math.floor(t / HOUR) * HOUR;
         (hv[h0] = hv[h0] || []).push(valve * 100); (ht[h0] = ht[h0] || []).push(T);
       }
       HIST['climate.' + r.id] = pts;
+      if (r.room_sensor) HIST[r.room_sensor] = rs;
       var avg = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; };
       series['sensor.demo_' + r.id + '_heating'] = function (t) { return { mean: hv[t] ? avg(hv[t]) : null }; };
       series['sensor.demo_' + r.id + '_temp'] = function (t) { return { mean: ht[t] ? avg(ht[t]) : null }; };
@@ -101,6 +103,7 @@
 
   // 5-minute series for the office page: desk power.
   var series5 = {
+    'sensor.office_temp': function (t) { var h = HIST['sensor.office_temp'], p = h[Math.round((t - h[0].lu * 1000) / HSTEP)]; return { mean: p ? +p.s : null }; },
     'sensor.desk_power': function (t) { var i = Math.floor(t / HSTEP); return { mean: devAt('desk', Math.floor(t / HOUR) * HOUR) * 1000 * (0.7 + rnd(i * 7) * 0.6) + (rnd(i * 3) < 0.03 ? 60 : 0) }; },
   };
 
@@ -160,7 +163,7 @@
     'timer.tablet_timer': st('idle', { duration: '0:10:00' }),
     'climate.living_room': st('auto', { current_temperature: 19.4 }), 'climate.dining_room': st('auto', { current_temperature: 18.9 }),
     'climate.main_bedroom': st('auto', { current_temperature: 17.6 }), 'climate.kids_room': st('auto', { current_temperature: 18.2 }),
-    'climate.office': st('heat', { current_temperature: 16.8 }),
+    'climate.office': st('heat', { current_temperature: 16.8 }), 'sensor.office_temp': st(18.4), 'sensor.office_humidity': st(58), 'sensor.office_battery': st(86),
     'sensor.bathroom_humidity': st('64'), 'sensor.tablet_battery': st('71'),
     'script.upstairs_boost': st('off'), 'script.downstairs_boost': st('off'), 'script.whole_house_boost': st('off'), 'script.cancel_boosts': st('off'),
     'input_number.office_boost_temp': st(21), 'switch.desk_socket': st('on'), 'sensor.desk_power': st(48), 'binary_sensor.office_working': st('on'),
@@ -226,9 +229,9 @@
         { name: 'Dehumidifier', power: 'sensor.dehumidifier_power', max_kw: 1, color: '#66ccff' },
         { name: 'Desk', power: 'sensor.desk_power', max_kw: 2, color: '#ffcc66' }] },
     heating: { hot_water_kwh_day: 8, rooms: HROOMS.map(function (r) {
-      return { name: r.name, short: r.short, climate: 'climate.' + r.id, temp: r.electric ? undefined : 'sensor.demo_' + r.id + '_temp',
+      return { name: r.name, short: r.short, room_sensor: r.room_sensor, climate: 'climate.' + r.id, temp: r.electric ? undefined : 'sensor.demo_' + r.id + '_temp',
         heating: r.electric ? undefined : 'sensor.demo_' + r.id + '_heating', color: r.color, electric: r.electric }; }) },
-    office: { climate: 'climate.office', timer: 'timer.office_boost', boost_temp: 'input_number.office_boost_temp', start: 'script.office_boost_start', wfh: 'input_boolean.wfh_day', heater_mode: 'input_select.office_mode',
+    office: { climate: 'climate.office', temp: 'sensor.office_temp', humidity: 'sensor.office_humidity', sensor_battery: 'sensor.office_battery', timer: 'timer.office_boost', boost_temp: 'input_number.office_boost_temp', start: 'script.office_boost_start', wfh: 'input_boolean.wfh_day', heater_mode: 'input_select.office_mode',
       working: 'binary_sensor.office_working', socket: 'switch.desk_socket', leave: 'script.leaving_house', scenes: [{ label: 'Sleepy', entity: 'scene.office_sleepy' }],
       power: [{ name: 'Desk', power: 'sensor.desk_power', color: '#ffcc66' }], temps: [18, 19, 20, 21, 22], hours: [1, 2, 3] },
     family: {
@@ -244,7 +247,7 @@
       { label: 'Dining room', entity: 'climate.dining_room', attr: 'current_temperature', unit: '°C' },
       { label: 'Main bedroom', entity: 'climate.main_bedroom', attr: 'current_temperature', unit: '°C' },
       { label: 'Kids room', entity: 'climate.kids_room', attr: 'current_temperature', unit: '°C' },
-      { label: 'Office', entity: 'climate.office', attr: 'current_temperature', unit: '°C' },
+      { label: 'Office', entity: 'sensor.office_temp', unit: '°C' },
       { label: 'Bathroom humidity', entity: 'sensor.bathroom_humidity', unit: '%', decimals: 0, min: 30, max: 100 },
       { label: 'Tablet power', entity: 'sensor.tablet_battery', unit: '%', decimals: 0, min: 0, max: 100 }],
     sections: [
@@ -279,7 +282,7 @@
   };
 
   // Climate states start where the made-up history ends.
-  HROOMS.forEach(function (r) { var h = HIST['climate.' + r.id], p = h[h.length - 1]; S['climate.' + r.id] = st(p.s, p.a); });
+  HROOMS.forEach(function (r) { var h = HIST['climate.' + r.id], p = h[h.length - 1]; S['climate.' + r.id] = st(p.s, p.a); if (r.room_sensor) { var q = HIST[r.room_sensor]; S[r.room_sensor] = st(q[q.length - 1].s); } });
 
   // ---- fake hass -------------------------------------------------------
   var el = null, hass;
