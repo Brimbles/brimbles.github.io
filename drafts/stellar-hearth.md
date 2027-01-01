@@ -5,6 +5,14 @@ summary: A cosy spaceship game I'm building, where you build your ship room by r
 thumbnail: assets/images/stellar-hearth/approach.jpg
 ---
 
+## Update: 1 January 2027
+
+I wasn't happy with this first prototype. Modular ships were an interesting idea, but isn't as fun as I expected, and made the ships look like a collection of boxes.
+
+Instead I will be moving back to an earlier stage in the project, and I'll be updating the goals, one of the main changes will be a focus on visual quality - if everything looks rubbish it's not fun.
+
+## The First Prototype
+
 Stellar Hearth is a spaceship game I'm making in Unity. You build your own ship room by room, fly it between star systems, trade cargo and live on board. The ship is a home as much as a vehicle: there's a lounge with a telly, a galley, bunks and a hydroponics bay. It's early and not playable outside my computer yet, but most of the core loop now works.
 
 The video is the game's built-in showcase playing everything in turn: flight, landing in a station hangar, docking with another ship, and a jump to another system.
