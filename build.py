@@ -222,6 +222,10 @@ def build():
         out_path.write_text(post_html, encoding="utf-8")
         print(f"  Built: posts/{slug}.html")
 
+        # Unlisted posts get a page but no entry on the homepage
+        if meta.get("unlisted", "").lower() in ("yes", "true"):
+            continue
+
         thumbnail = meta.get("thumbnail", "")
         posts.append({"title": title, "date": date, "summary": summary, "slug": slug, "thumbnail": thumbnail})
 

@@ -43,6 +43,9 @@ Regular paragraphs, **bold**, *italic*, and [links](https://example.com).
    `assets/images/<post-name>/`, using small versions from a `thumbs/` subfolder when there is one.
    Clicking a photo in the post opens it in the gallery.
 
+   To publish a page without listing it on the homepage, add `unlisted: yes` to the frontmatter and
+   link to it from another post.
+
 3. Run the build:
 
 ```
