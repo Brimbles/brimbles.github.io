@@ -62,6 +62,7 @@ This generates `posts/your-file.html` and rebuilds `index.html`.
 The build script handles the basics:
 
 - `## Heading` → section headings
+- `### Heading` → subheadings
 - `**bold**` and `*italic*`
 - `[text](url)` → links
 - `![alt](path)` → images
